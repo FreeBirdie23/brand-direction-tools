@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burke Family Dental Brand Direction</title>
+  <style>
+    :root {
+      --ink: #25302d;
+      --soft-ink: #5e6b65;
+      --paper: #fbfaf6;
+      --panel: #ffffff;
+      --line: #d9ddd3;
+      --sage: #879b8a;
+      --blue: #7796a4;
+      --pine: #315448;
+      --cream: #eee8dc;
+      --charcoal: #1f2423;
+      --gold: #a88d5f;
+      --radius: 8px;
+      --shadow: 0 18px 50px rgba(37, 48, 45, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(49, 84, 72, 0.05), transparent 34%),
+        linear-gradient(180deg, #fbfaf6 0%, #f5f1e8 100%);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, textarea {
+      font: inherit;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 28px 22px;
+      background: rgba(255, 255, 255, 0.82);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand-lockup {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      color: var(--pine);
+      background: var(--cream);
+      border: 1px solid #d8d0bf;
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 27px;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 12ch;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .intro {
+      color: var(--soft-ink);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    nav {
+      display: grid;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .step-link {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      color: var(--soft-ink);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .step-link .num {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font-size: 12px;
+    }
+
+    .step-link.active {
+      color: var(--ink);
+      background: #f4f0e7;
+      border-color: #e1dacb;
+    }
+
+    .step-link.complete .num {
+      color: white;
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .sidebar-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .secondary-btn, .primary-btn {
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      color: white;
+      background: var(--pine);
+      border-color: var(--pine);
+    }
+
+    .secondary-btn {
+      color: var(--ink);
+      background: white;
+    }
+
+    main {
+      padding: 38px clamp(20px, 4vw, 58px);
+    }
+
+    .workspace {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 24px;
+      color: var(--soft-ink);
+      font-size: 13px;
+    }
+
+    .progress {
+      width: min(360px, 48vw);
+      height: 8px;
+      overflow: hidden;
+      background: #e5e0d5;
+      border-radius: 999px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--sage), var(--blue));
+      transition: width 220ms ease;
+    }
+
+    .stage {
+      display: none;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    .stage-header {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      color: var(--soft-ink);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.55;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .choice-grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice-card {
+      position: relative;
+      min-height: 312px;
+      display: grid;
+      grid-template-rows: 166px 1fr;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .choice-card.selected {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(49, 84, 72, 0.13), var(--shadow);
+    }
+
+    .visual {
+      position: relative;
+      min-height: 166px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: #f3eee3;
+    }
+
+    .visual::before,
+    .visual::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .serene .visual {
+      background: linear-gradient(135deg, #d9e1da 0%, #edf0e6 48%, #bfcfce 100%);
+    }
+
+    .serene .visual::before {
+      width: 122px;
+      height: 122px;
+      left: 28px;
+      top: 18px;
+      border: 2px solid rgba(49, 84, 72, 0.36);
+    }
+
+    .serene .visual::after {
+      width: 76px;
+      height: 76px;
+      right: 38px;
+      bottom: 24px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .editorial .visual {
+      background: linear-gradient(135deg, #101312 0%, #2f3432 62%, #f7f3ea 62%);
+    }
+
+    .editorial .visual::before {
+      width: 92px;
+      height: 92px;
+      left: 32px;
+      top: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.68);
+    }
+
+    .editorial .visual::after {
+      width: 102px;
+      height: 1px;
+      right: 22px;
+      bottom: 48px;
+      background: #1f2423;
+      border-radius: 0;
+      transform: rotate(-22deg);
+    }
+
+    .heritage .visual {
+      background: linear-gradient(135deg, #f4efe5 0%, #d8ceb8 100%);
+    }
+
+    .heritage .visual::before {
+      width: 92px;
+      height: 130px;
+      left: 34px;
+      top: 18px;
+      border: 2px solid rgba(168, 141, 95, 0.54);
+      border-radius: 50% 50% 46% 46%;
+    }
+
+    .heritage .visual::after {
+      width: 78px;
+      height: 78px;
+      right: 36px;
+      top: 38px;
+      background: rgba(49, 84, 72, 0.16);
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 100%;
+    }
+
+    .swatch {
+      min-width: 0;
+    }
+
+    .card-copy {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      padding: 18px;
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .card-copy p {
+      color: var(--soft-ink);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .mini-note {
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .font-sample {
+      display: grid;
+      place-items: center;
+      min-height: 166px;
+      padding: 18px;
+      background: #f7f3ea;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .font-sample strong {
+      display: block;
+      max-width: 12ch;
+      color: var(--pine);
+      font-size: 35px;
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .classic strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .warm-modern strong {
+      font-family: "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 700;
+    }
+
+    .refined strong {
+      font-family: Didot, "Bodoni 72", Georgia, serif;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .logo-sample {
+      display: grid;
+      place-items: center;
+      min-height: 166px;
+      padding: 20px;
+      background: #f7f3ea;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo-word {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      line-height: 0.95;
+      text-align: center;
+    }
+
+    .logo-word span {
+      display: block;
+      color: var(--soft-ink);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      margin-top: 9px;
+      text-transform: uppercase;
+    }
+
+    .logo-emblem {
+      width: 114px;
+      height: 114px;
+      display: grid;
+      place-items: center;
+      color: var(--pine);
+      border: 1px solid var(--pine);
+      border-radius: 50%;
+      font-family: Georgia, serif;
+      font-size: 38px;
+    }
+
+    .logo-organic {
+      width: 142px;
+      height: 86px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: var(--pine);
+      font-family: Georgia, serif;
+      font-size: 30px;
+    }
+
+    .logo-organic::before,
+    .logo-organic::after {
+      content: "";
+      position: absolute;
+      border: 1px solid var(--sage);
+      border-radius: 50% 8px 50% 8px;
+      transform: rotate(-32deg);
+    }
+
+    .logo-organic::before {
+      width: 82px;
+      height: 38px;
+      left: 0;
+      top: 10px;
+    }
+
+    .logo-organic::after {
+      width: 72px;
+      height: 32px;
+      right: 4px;
+      bottom: 12px;
+      transform: rotate(142deg);
+    }
+
+    .mockup-row {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .mockup {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 420px;
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mockup-logo {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      line-height: 0.96;
+    }
+
+    .mockup-logo span {
+      display: block;
+      color: var(--soft-ink);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      margin-top: 5px;
+      text-transform: uppercase;
+    }
+
+    .mockup-pill {
+      padding: 9px 12px;
+      color: white;
+      background: var(--pine);
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .mockup-body {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 22px;
+      padding: 28px;
+      background: linear-gradient(135deg, #eef2eb, #fbfaf6);
+    }
+
+    .mockup-body h3 {
+      max-width: 10ch;
+      font-family: Georgia, serif;
+      font-size: 46px;
+      line-height: 0.96;
+    }
+
+    .mockup-body p {
+      max-width: 42ch;
+      color: var(--soft-ink);
+      line-height: 1.55;
+      margin-top: 14px;
+    }
+
+    .photo-shape {
+      min-height: 260px;
+      background:
+        linear-gradient(135deg, rgba(49, 84, 72, 0.22), transparent),
+        linear-gradient(45deg, #c8d6d0, #efe7d8);
+      border-radius: 50% 50% 8px 8px;
+      border: 1px solid rgba(49, 84, 72, 0.2);
+    }
+
+    .mockup-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+    }
+
+    .mockup-footer div {
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      color: var(--soft-ink);
+      font-size: 13px;
+    }
+
+    .mockup-footer div:last-child {
+      border-right: 0;
+    }
+
+    .summary {
+      display: grid;
+      gap: 16px;
+      align-content: start;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      color: var(--soft-ink);
+      font-size: 14px;
+    }
+
+    .summary-item strong {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .notes {
+      display: grid;
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    .notes label {
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-grid label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      color: var(--ink);
+      background: #fbfaf6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    input {
+      min-height: 42px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      padding: 12px;
+      line-height: 1.45;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .helper-text {
+      color: var(--soft-ink);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .footer-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .name-check {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .name-card {
+      min-height: 260px;
+      display: grid;
+      align-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .name-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .name-card.selected {
+      border-color: var(--pine);
+      box-shadow: 0 0 0 3px rgba(49, 84, 72, 0.13), var(--shadow);
+    }
+
+    .name-card .sample-name {
+      font-family: Georgia, serif;
+      font-size: 30px;
+      line-height: 0.98;
+    }
+
+    .tagline {
+      color: var(--soft-ink);
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 5;
+      padding: 12px 14px;
+      color: white;
+      background: var(--pine);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: static;
+        height: auto;
+        padding: 20px;
+      }
+
+      .brand-lockup {
+        grid-template-columns: 54px 1fr;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        max-width: none;
+        font-size: 25px;
+      }
+
+      nav {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .step-link {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        font-size: 12px;
+      }
+
+      .intro, .sidebar-actions {
+        display: none;
+      }
+
+      main {
+        padding: 24px 16px 34px;
+      }
+
+      .choice-grid,
+      .choice-grid.two,
+      .name-check,
+      .mockup-row {
+        grid-template-columns: 1fr;
+      }
+
+      .mockup-body {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-shape {
+        min-height: 190px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .topbar {
+        display: grid;
+      }
+
+      .progress {
+        width: 100%;
+      }
+
+      .mockup-footer {
+        grid-template-columns: 1fr;
+      }
+
+      .mockup-footer div {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .footer-controls {
+        display: grid;
+      }
+    }
+
+    @media print {
+      aside, .topbar, .footer-controls, .toast {
+        display: none;
+      }
+
+      .app {
+        display: block;
+      }
+
+      main {
+        padding: 0;
+      }
+
+      .stage {
+        display: none !important;
+      }
+
+      .stage[data-step="summary"] {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand-lockup">
+        <div class="mark">B</div>
+        <div>
+          <h1>Burke Family Dental</h1>
+          <p class="intro">A quick visual preference guide for the future Burke Family Dental brand.</p>
+        </div>
+      </div>
+
+      <nav aria-label="Brand direction steps">
+        <button class="step-link active" data-goto="direction"><span class="num">1</span><span>Direction</span></button>
+        <button class="step-link" data-goto="color"><span class="num">2</span><span>Color</span></button>
+        <button class="step-link" data-goto="type"><span class="num">3</span><span>Type</span></button>
+        <button class="step-link" data-goto="logo"><span class="num">4</span><span>Logo</span></button>
+        <button class="step-link" data-goto="name"><span class="num">5</span><span>Name</span></button>
+        <button class="step-link" data-goto="summary"><span class="num">6</span><span>Summary</span></button>
+      </nav>
+
+      <div class="sidebar-actions">
+        <button class="secondary-btn" id="resetBtn">Reset choices</button>
+        <button class="primary-btn" id="copyBtn">Copy my results</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="workspace">
+        <div class="topbar">
+          <span id="stepText">Step 1 of 6</span>
+          <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+
+        <section class="stage active" data-step="direction">
+          <div class="stage-header">
+            <p class="eyebrow">Overall Feel</p>
+            <h2>Choose the direction that feels most like your future practice.</h2>
+            <p class="lede">Each option keeps the practice local, kind, and family-centered. Choose the one that feels closest to what patients should sense when they first meet Burke Family Dental.</p>
+          </div>
+
+          <div class="choice-grid">
+            <button class="choice-card serene" data-group="direction" data-value="Serene Southern Family Practice">
+              <div class="visual"></div>
+              <div class="card-copy">
+                <span class="mini-note">Calm and personal</span>
+                <h3>Serene Southern Family Practice</h3>
+                <p>Muted blue-green, gentle warmth, and a polished but personal feeling. Calm without becoming spa-like.</p>
+              </div>
+            </button>
+
+            <button class="choice-card editorial" data-group="direction" data-value="Quiet Black and White Trust">
+              <div class="visual"></div>
+              <div class="card-copy">
+                <span class="mini-note">Most distinctive</span>
+                <h3>Quiet Black and White Trust</h3>
+                <p>Simple, confident, and refined. Stronger contrast, fewer colors, and a more timeless editorial tone.</p>
+              </div>
+            </button>
+
+            <button class="choice-card heritage" data-group="direction" data-value="Community Heritage Warmth">
+              <div class="visual"></div>
+              <div class="card-copy">
+                <span class="mini-note">Small-town pillar</span>
+                <h3>Community Heritage Warmth</h3>
+                <p>Soft neutrals, heritage accents, and a front-porch sense of welcome. Less clinical, more rooted.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="footer-controls">
+            <span></span>
+            <button class="primary-btn" data-next>Next</button>
+          </div>
+        </section>
+
+        <section class="stage" data-step="color">
+          <div class="stage-header">
+            <p class="eyebrow">Color System</p>
+            <h2>Pick the palette that feels calm, trusted, and not overly medical.</h2>
+            <p class="lede">The selected palette should work on signs, appointment cards, social posts, scrubs, print pieces, and a future website.</p>
+          </div>
+
+          <div class="choice-grid">
+            <button class="choice-card" data-group="color" data-value="Muted Sage, Mineral Blue, Warm Ivory">
+              <div class="visual palette">
+                <span class="swatch" style="background:#315448"></span>
+                <span class="swatch" style="background:#879b8a"></span>
+                <span class="swatch" style="background:#7796a4"></span>
+                <span class="swatch" style="background:#eee8dc"></span>
+                <span class="swatch" style="background:#fbfaf6"></span>
+              </div>
+              <div class="card-copy">
+                <span class="mini-note">Recommended</span>
+                <h3>Muted Sage, Mineral Blue, Warm Ivory</h3>
+                <p>Soft dental calm with local, human warmth. Gentle, grounded, and easy to use across print and digital pieces.</p>
+              </div>
+            </button>
+
+            <button class="choice-card" data-group="color" data-value="Charcoal, Cotton, Soft Clay">
+              <div class="visual palette">
+                <span class="swatch" style="background:#1f2423"></span>
+                <span class="swatch" style="background:#f7f3ea"></span>
+                <span class="swatch" style="background:#cfc6b6"></span>
+                <span class="swatch" style="background:#8a8175"></span>
+                <span class="swatch" style="background:#ffffff"></span>
+              </div>
+              <div class="card-copy">
+                <span class="mini-note">Black and white lane</span>
+                <h3>Charcoal, Cotton, Soft Clay</h3>
+                <p>Black and white, softened enough for family dentistry. More distinct from other nearby practices.</p>
+              </div>
+            </button>
+
+            <button class="choice-card" data-group="color" data-value="Deep Pine, Dusty Blue, Antique Gold">
+              <div class="visual palette">
+                <span class="swatch" style="background:#203d36"></span>
+                <span class="swatch" style="background:#6f8f9b"></span>
+                <span class="swatch" style="background:#a88d5f"></span>
+                <span class="swatch" style="background:#e9dfcf"></span>
+                <span class="swatch" style="background:#f8f5ed"></span>
+              </div>
+              <div class="card-copy">
+                <span class="mini-note">Most established</span>
+                <h3>Deep Pine, Dusty Blue, Antique Gold</h3>
+                <p>A little more traditional and rooted, with enough polish for a practice that wants to feel trusted.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="footer-controls">
+            <button class="secondary-btn" data-prev>Back</button>
+            <button class="primary-btn" data-next>Next</button>
+          </div>
+        </section>
+
+        <section class="stage" data-step="type">
+          <div class="stage-header">
+            <p class="eyebrow">Typography</p>
+            <h2>Choose the voice of the words.</h2>
+            <p class="lede">This narrows the logo and website direction without asking you to evaluate a dozen fonts.</p>
+          </div>
+
+          <div class="choice-grid">
+            <button class="choice-card classic" data-group="type" data-value="Soft Classic Serif">
+              <div class="font-sample"><strong>Burke Family Dental</strong></div>
+              <div class="card-copy">
+                <span class="mini-note">Warm and timeless</span>
+                <h3>Soft Classic Serif</h3>
+                <p>Feels established, personal, and local. A good fit for a practice that wants warmth with a timeless foundation.</p>
+              </div>
+            </button>
+
+            <button class="choice-card warm-modern" data-group="type" data-value="Friendly Modern Sans">
+              <div class="font-sample"><strong>Burke Family Dental</strong></div>
+              <div class="card-copy">
+                <span class="mini-note">Approachable</span>
+                <h3>Friendly Modern Sans</h3>
+                <p>Clean and easy, but less formal. Good for family accessibility and a no-pressure patient experience.</p>
+              </div>
+            </button>
+
+            <button class="choice-card refined" data-group="type" data-value="Refined Editorial Serif">
+              <div class="font-sample"><strong>Burke Family Dental</strong></div>
+              <div class="card-copy">
+                <span class="mini-note">Most polished</span>
+                <h3>Refined Editorial Serif</h3>
+                <p>Elegant and distinctive, especially with black and white. Use carefully so it does not feel too boutique.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="footer-controls">
+            <button class="secondary-btn" data-prev>Back</button>
+            <button class="primary-btn" data-next>Next</button>
+          </div>
+        </section>
+
+        <section class="stage" data-step="logo">
+          <div class="stage-header">
+            <p class="eyebrow">Logo Structure</p>
+            <h2>Pick the shape of the identity.</h2>
+            <p class="lede">This is not the final logo. It is a fast way to decide what kind of logo structure feels right to you.</p>
+          </div>
+
+          <div class="choice-grid">
+            <button class="choice-card" data-group="logo" data-value="Warm Wordmark">
+              <div class="logo-sample">
+                <div class="logo-word">Burke Family Dental<span>Waynesboro, GA</span></div>
+              </div>
+              <div class="card-copy">
+                <span class="mini-note">Simplest</span>
+                <h3>Warm Wordmark</h3>
+                <p>Name-first, legible, and easy for signage. Strong if you want trust and clarity over decoration.</p>
+              </div>
+            </button>
+
+            <button class="choice-card" data-group="logo" data-value="Community Emblem">
+              <div class="logo-sample">
+                <div class="logo-emblem">BFD</div>
+              </div>
+              <div class="card-copy">
+                <span class="mini-note">Most ownable</span>
+                <h3>Community Emblem</h3>
+                <p>A seal or badge that can feel local and established. Useful for shirts, stickers, signs, and social profiles.</p>
+              </div>
+            </button>
+
+            <button class="choice-card" data-group="logo" data-value="Subtle Organic Mark">
+              <div class="logo-sample">
+                <div class="logo-organic">B</div>
+              </div>
+              <div class="card-copy">
+                <span class="mini-note">Softest mark</span>
+                <h3>Subtle Organic Mark</h3>
+                <p>A soft botanical or abstract mark with the name. It nods to calm and care without copying another practice.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="footer-controls">
+            <button class="secondary-btn" data-prev>Back</button>
+            <button class="primary-btn" data-next>Next</button>
+          </div>
+        </section>
+
+        <section class="stage" data-step="name">
+          <div class="stage-header">
+            <p class="eyebrow">Name Distinction</p>
+            <h2>Decide how much the brand should lean on Burke versus Family.</h2>
+            <p class="lede">Because there are other family dental practices nearby, this choice helps Burke Family Dental feel easy to recognize and remember.</p>
+          </div>
+
+          <div class="name-check">
+            <button class="name-card" data-group="name" data-value="Lead with Burke">
+              <div class="sample-name">Burke<br>Family Dental</div>
+              <div>
+                <h3>Lead with Burke</h3>
+                <p class="tagline">Makes the county/community connection the most memorable part of the name.</p>
+              </div>
+            </button>
+
+            <button class="name-card" data-group="name" data-value="Add a Warm Tagline">
+              <div class="sample-name">Burke Family Dental</div>
+              <div>
+                <h3>Add a Warm Tagline</h3>
+                <p class="tagline">Examples: Care for Every Familiar Smile. Local Care for the Whole Family. Rooted in Care.</p>
+              </div>
+            </button>
+
+            <button class="name-card" data-group="name" data-value="Use Location as Anchor">
+              <div class="sample-name">Burke Family Dental<span style="display:block;font:700 12px ui-sans-serif;margin-top:8px;letter-spacing:.16em;text-transform:uppercase;color:#5e6b65;">Waynesboro, Georgia</span></div>
+              <div>
+                <h3>Use Location as Anchor</h3>
+                <p class="tagline">Keeps the practice name simple while adding local context everywhere the brand appears.</p>
+              </div>
+            </button>
+          </div>
+
+          <div class="footer-controls">
+            <button class="secondary-btn" data-prev>Back</button>
+            <button class="primary-btn" data-next>Next</button>
+          </div>
+        </section>
+
+        <section class="stage" data-step="summary">
+          <div class="stage-header">
+            <p class="eyebrow">Your Results</p>
+            <h2>Here is your selected brand direction.</h2>
+            <p class="lede">Review your choices below, add anything else you want noted, then send or save your results.</p>
+          </div>
+
+          <div class="mockup-row">
+            <div class="mockup">
+              <div class="mockup-header">
+                <div class="mockup-logo">Burke Family Dental<span>Waynesboro, Georgia</span></div>
+                <div class="mockup-pill">Family dental care</div>
+              </div>
+              <div class="mockup-body">
+                <div>
+                  <h3>Local care for every smile.</h3>
+                  <p>Gentle, unrushed dentistry for families in Burke County. Built around trust, familiar faces, and the comfort of being known.</p>
+                </div>
+                <div class="photo-shape" aria-hidden="true"></div>
+              </div>
+              <div class="mockup-footer">
+                <div>Preventive care</div>
+                <div>Family appointments</div>
+                <div>Small-town trust</div>
+              </div>
+            </div>
+
+            <div class="summary">
+              <h3>My Brand Direction</h3>
+              <div class="summary-list" id="summaryList"></div>
+              <div class="form-grid">
+                <div>
+                  <label for="clientName">Your name</label>
+                  <input id="clientName" type="text" autocomplete="name" placeholder="Name">
+                </div>
+                <div>
+                  <label for="clientEmail">Your email</label>
+                  <input id="clientEmail" type="email" autocomplete="email" placeholder="Email">
+                </div>
+              </div>
+              <div class="notes">
+                <label for="clientNotes">Anything else you want us to know?</label>
+                <textarea id="clientNotes" placeholder="Add any colors, words, styles, or examples you especially like or dislike."></textarea>
+              </div>
+              <div class="action-stack">
+                <button class="primary-btn" id="emailBtn">Email my results</button>
+                <button class="secondary-btn" id="downloadBtn">Download my results</button>
+                <button class="secondary-btn" id="printBtn">Print or save PDF</button>
+                <p class="helper-text">Email opens a draft with your choices already filled in. If the email app does not open, use copy or download.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-controls">
+            <button class="secondary-btn" data-prev>Back</button>
+            <button class="primary-btn" id="finishCopyBtn">Copy my results</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast">Summary copied</div>
+
+  <script>
+    const steps = ["direction", "color", "type", "logo", "name", "summary"];
+    const labels = {
+      direction: "Overall direction",
+      color: "Color palette",
+      type: "Typography",
+      logo: "Logo structure",
+      name: "Name emphasis"
+    };
+
+    const selections = {
+      direction: "",
+      color: "",
+      type: "",
+      logo: "",
+      name: ""
+    };
+
+    let current = 0;
+
+    const stages = Array.from(document.querySelectorAll(".stage"));
+    const navButtons = Array.from(document.querySelectorAll(".step-link"));
+    const progressBar = document.getElementById("progressBar");
+    const stepText = document.getElementById("stepText");
+    const summaryList = document.getElementById("summaryList");
+    const clientName = document.getElementById("clientName");
+    const clientEmail = document.getElementById("clientEmail");
+    const notes = document.getElementById("clientNotes");
+    const toast = document.getElementById("toast");
+    const designerEmail = new URLSearchParams(window.location.search).get("to") || "stephanie@whitebirdmarketing.com";
+
+    function setStage(step) {
+      current = steps.indexOf(step);
+      if (current < 0) current = 0;
+
+      stages.forEach(stage => {
+        stage.classList.toggle("active", stage.dataset.step === steps[current]);
+      });
+
+      navButtons.forEach((button, index) => {
+        const stepName = button.dataset.goto;
+        button.classList.toggle("active", stepName === steps[current]);
+        button.classList.toggle("complete", index < 5 && Boolean(selections[stepName]));
+      });
+
+      stepText.textContent = `Step ${current + 1} of ${steps.length}`;
+      progressBar.style.width = `${((current + 1) / steps.length) * 100}%`;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      summaryList.innerHTML = "";
+      Object.keys(labels).forEach(key => {
+        const item = document.createElement("div");
+        item.className = "summary-item";
+        const label = document.createElement("span");
+        label.textContent = labels[key];
+        const value = document.createElement("strong");
+        value.textContent = selections[key] || "Not chosen yet";
+        item.append(label, value);
+        summaryList.appendChild(item);
+      });
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function buildSummaryText() {
+      const lines = [
+        "Burke Family Dental Brand Direction Results",
+        "",
+        `Name: ${clientName.value.trim() || "Not provided"}`,
+        `Email: ${clientEmail.value.trim() || "Not provided"}`,
+        "",
+        `Overall direction: ${selections.direction || "Not chosen yet"}`,
+        `Color palette: ${selections.color || "Not chosen yet"}`,
+        `Typography: ${selections.type || "Not chosen yet"}`,
+        `Logo structure: ${selections.logo || "Not chosen yet"}`,
+        `Name emphasis: ${selections.name || "Not chosen yet"}`,
+        "",
+        "Brand words:",
+        "Serene, trusted, warm, local, family-centered.",
+        "",
+        "Avoid:",
+        "Sterile, trendy, cold, corporate, overly medical, or rushed-feeling visuals.",
+        "",
+        "Additional notes:",
+        notes.value.trim() || "None added yet."
+      ];
+
+      return lines.join("\n");
+    }
+
+    function copySummary() {
+      navigator.clipboard.writeText(buildSummaryText()).then(() => {
+        showToast("Summary copied");
+      }).catch(() => {
+        showToast("Copy unavailable");
+      });
+    }
+
+    function emailSummary() {
+      const subject = "Burke Family Dental Brand Direction Results";
+      const mailto = `mailto:${designerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildSummaryText())}`;
+      window.location.href = mailto;
+    }
+
+    function downloadSummary() {
+      const blob = new Blob([buildSummaryText()], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "burke-family-dental-brand-direction.txt";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      showToast("Results downloaded");
+    }
+
+    document.querySelectorAll("[data-group]").forEach(card => {
+      card.addEventListener("click", () => {
+        const group = card.dataset.group;
+        selections[group] = card.dataset.value;
+
+        document.querySelectorAll(`[data-group="${group}"]`).forEach(option => {
+          option.classList.toggle("selected", option === card);
+        });
+
+        updateSummary();
+        navButtons.forEach(button => {
+          const stepName = button.dataset.goto;
+          button.classList.toggle("complete", Boolean(selections[stepName]));
+        });
+      });
+    });
+
+    navButtons.forEach(button => {
+      button.addEventListener("click", () => setStage(button.dataset.goto));
+    });
+
+    document.querySelectorAll("[data-next]").forEach(button => {
+      button.addEventListener("click", () => {
+        setStage(steps[Math.min(current + 1, steps.length - 1)]);
+      });
+    });
+
+    document.querySelectorAll("[data-prev]").forEach(button => {
+      button.addEventListener("click", () => {
+        setStage(steps[Math.max(current - 1, 0)]);
+      });
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", copySummary);
+    document.getElementById("finishCopyBtn").addEventListener("click", copySummary);
+    document.getElementById("emailBtn").addEventListener("click", emailSummary);
+    document.getElementById("downloadBtn").addEventListener("click", downloadSummary);
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      Object.keys(selections).forEach(key => selections[key] = "");
+      document.querySelectorAll(".selected").forEach(item => item.classList.remove("selected"));
+      clientName.value = "";
+      clientEmail.value = "";
+      notes.value = "";
+      setStage("direction");
+      showToast("Choices reset");
+    });
+
+    setStage("direction");
+  </script>
+</body>
+</html>
